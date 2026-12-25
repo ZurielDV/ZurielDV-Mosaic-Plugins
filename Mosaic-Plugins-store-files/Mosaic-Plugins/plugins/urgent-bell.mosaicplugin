@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "a7d3c1e0-5b2f-4c8e-9a61-0d4f2b7e1c03",
+  "name": "Urgent bell",
+  "version": "1.0.0",
+  "author": "Mosaic team",
+  "description": "Rings when someone else mentions something urgent in one of your rooms.",
+  "icon": "flag",
+  "colour": "#c2452d",
+  "settings": [],
+  "rules": [
+    {
+      "id": "r1",
+      "when": {
+        "type": "message",
+        "room": "any",
+        "words": "urgent, asap, deadline",
+        "from": "others"
+      },
+      "then": [
+        {
+          "type": "sound",
+          "sound": "ping"
+        },
+        {
+          "type": "notify",
+          "title": "{{sender}} in {{room}}",
+          "text": "{{text}}"
+        }
+      ]
+    }
+  ]
+}

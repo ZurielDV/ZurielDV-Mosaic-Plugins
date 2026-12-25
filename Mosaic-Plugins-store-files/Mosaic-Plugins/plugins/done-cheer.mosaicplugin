@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "a7d3c1e0-5b2f-4c8e-9a61-0d4f2b7e1c01",
+  "name": "Done cheer",
+  "version": "1.0.0",
+  "author": "Mosaic team",
+  "description": "A little fanfare every time you finish a task.",
+  "icon": "star",
+  "colour": "#2e8b57",
+  "settings": [],
+  "rules": [
+    {
+      "id": "r1",
+      "when": {
+        "type": "taskMoved",
+        "column": "done"
+      },
+      "then": [
+        {
+          "type": "sound",
+          "sound": "tada"
+        },
+        {
+          "type": "notify",
+          "title": "Nice work, {{me}}",
+          "text": "You finished “{{task}}” in {{project}}."
+        }
+      ]
+    }
+  ]
+}

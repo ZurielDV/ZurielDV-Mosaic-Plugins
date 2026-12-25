@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "a7d3c1e0-5b2f-4c8e-9a61-0d4f2b7e1c04",
+  "name": "Focus card",
+  "version": "1.0.0",
+  "author": "Mosaic team",
+  "description": "A reminder on your Dashboard, and pink highlights.",
+  "icon": "theme",
+  "colour": "#d43f8d",
+  "settings": [],
+  "rules": [],
+  "card": {
+    "title": "Focus, {{me}}",
+    "text": "**One thing at a time.**\nClose what you do not need for the next hour."
+  },
+  "theme": {
+    "accent": "#d43f8d"
+  }
+}

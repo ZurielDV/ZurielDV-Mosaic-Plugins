@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "a7d3c1e0-5b2f-4c8e-9a61-0d4f2b7e1c02",
+  "name": "Stand-up reminder",
+  "version": "1.0.0",
+  "author": "Mosaic team",
+  "description": "Asks your team what they are working on, every weekday morning. Type /standup to ask again.",
+  "icon": "megaphone",
+  "colour": "#2f6fca",
+  "settings": [
+    {
+      "key": "post_room",
+      "type": "room",
+      "label": "Room to post in"
+    },
+    {
+      "key": "run_time",
+      "type": "time",
+      "label": "Time",
+      "default": "09:30"
+    },
+    {
+      "key": "message",
+      "type": "longtext",
+      "label": "Message",
+      "default": "Morning, everyone! What are you working on today?"
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "when": {
+        "type": "schedule",
+        "time": "{{run_time}}",
+        "days": "weekdays"
+      },
+      "then": [
+        {
+          "type": "post",
+          "room": "{{post_room}}",
+          "text": "{{message}}"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "when": {
+        "type": "command",
+        "word": "standup"
+      },
+      "then": [
+        {
+          "type": "post",
+          "room": "same",
+          "text": "{{message}} {{args}}"
+        }
+      ]
+    }
+  ]
+}
